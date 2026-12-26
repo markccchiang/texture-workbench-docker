@@ -2,7 +2,7 @@
 #
 # Build:
 #   docker build -t texture-workbench .
-#   docker build -t texture-workbench --build-arg GIT_REF=v0.1.0 .      # a branch, tag or commit
+#   docker build -t texture-workbench --build-arg GIT_REF=main .        # a branch, tag or commit
 #   docker build -t texture-workbench --build-arg BUILD_DOCS=false .    # skip the Sphinx documentation
 #
 # Run the web app, then open http://localhost:8080/:
@@ -63,7 +63,7 @@ RUN git clone --depth 1 --branch "${OPENCV_VERSION}" https://github.com/opencv/o
 FROM toolchain AS build
 
 ARG REPO_URL=https://github.com/markccchiang/texture-workbench.git
-ARG GIT_REF=main
+ARG GIT_REF=v0.1.0
 ARG BUILD_DOCS=true
 
 COPY --from=opencv /opt/opencv /opt/opencv

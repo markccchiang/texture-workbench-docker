@@ -222,13 +222,13 @@ Build arguments (`--build-arg NAME=value`):
 
 | Argument | Default | Meaning |
 | --- | --- | --- |
-| `GIT_REF` | `main` | Branch, tag or commit of texture-workbench to build |
+| `GIT_REF` | `v0.1.0` | Branch, tag or commit of texture-workbench to build |
 | `REPO_URL` | `https://github.com/markccchiang/texture-workbench.git` | Repository to clone, e.g. a fork |
 | `BUILD_DOCS` | `true` | Build the documentation served at `/docs/`; `false` saves about 15 MB and the Python step |
 | `OPENCV_VERSION` | `4.14.0` | OpenCV release to compile |
 | `NODE_MAJOR` | `24` | Node.js major version of the base images |
 
-Docker caches the clone step, so to pick up new commits on the same branch, build with `--no-cache` or pass a commit
+The default builds the 0.1.0 release. Docker caches the clone step, so to build the newest commit on `main`, pass its
 hash as `GIT_REF`:
 
 ```bash
